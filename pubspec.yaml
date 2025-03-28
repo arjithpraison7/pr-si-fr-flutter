@@ -61,6 +61,27 @@ flutter:
     - assets/images/PRSF_Caritative_Einrichtungen.jpg
     - assets/images/PRSF_Oekumene.jpg
     - assets/images/PRSF_Konversion_Wiederaufnahme.jpg
+    - assets/images/team/PRSF_Pfarrer_Koehle.jpg
+    - assets/images/team/Grotmann-2-e1716901143299.jpg
+    - assets/images/team/PRSF_Gemeindereferentin_Habschied.jpg
+    - assets/images/team/PRSF_Diakon_Bauer.jpg
+    - assets/images/team/PRSF_Pastor_Miesiewicz.jpg
+    - assets/images/team/PRSF_Pater_Padamattummal.jpg
+    - assets/images/team/PRSF_Pastor_Pinheiro.jpg
+    - assets/images/team/PRSF_Gemeindereferentin_von_Plettenberg.jpg
+    - assets/images/team/PRSF_Gemeindereferentin_Podstawa.jpg
+    - assets/images/team/PRSF_Pfarrer_Reffelmann.jpg
+    - assets/images/team/PRSF_Diakon_Weissner.jpg
+    - assets/images/team/PRSF_Pfarrer_Winkelmann.jpg
+    - assets/images/team/PRSF_Pastor_Loik.jpg
+    - assets/images/team/PRSF_Pastor_Komadina.jpg
+    - assets/images/team/PRSF_Referent_Maiworm.jpg
+    - assets/images/team/DSC_5363_Schwester-Elisabeth-scaled-e1681154071535.jpg
+    - assets/images/team/DSC_5353_Schwester-Lea-scaled-e1664721651537.jpg
+    - assets/images/team/PRSF_Pastor_Puettmann.jpg
+    - assets/images/team/PRSF_Pia_Biehl.jpg
+    - assets/images/team/PRSF_Kirchenmusikerin_Lange.jpg
+
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

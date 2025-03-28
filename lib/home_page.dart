@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-import 'pages/glaube_page.dart';
+import 'package:pr_si_fr_app/pages/glaube/glaube_page.dart';
+import 'package:pr_si_fr_app/pages/menschen/menschen.dart';
+import 'package:pr_si_fr_app/pages/aktuelles/aktuelles.dart';
+import 'package:pr_si_fr_app/pages/pfarrheim/pfarrheim.dart';
+import 'package:pr_si_fr_app/pages/begegnung/begegnung.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -11,11 +15,11 @@ class _HomePageState extends State<HomePage> {
 
   // Updated pages with the new GlaubePage
   final List<Widget> _pages = [
-    Center(child: Text('Aktuelles', style: TextStyle(fontSize: 24))),
+    AktuellesPage(),
     GlaubePage(), // Updated Glaube Page with Sidebar
-    Center(child: Text('Pfarreien', style: TextStyle(fontSize: 24))),
-    Center(child: Text('Begegnung', style: TextStyle(fontSize: 24))),
-    Center(child: Text('Menschen', style: TextStyle(fontSize: 24))),
+    PfarrheimPage(),
+    BegegnungPage(),
+    MenschenPage()
   ];
 
   void _onItemTapped(int index) {
