@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../common/ui_components.dart';
 
-class SeelsorgeteamPage extends StatelessWidget {
+class SeelsorgeteamPage extends StatefulWidget {
+  @override
+  _SeelsorgeteamPageState createState() => _SeelsorgeteamPageState();
+}
+
+class _SeelsorgeteamPageState extends State<SeelsorgeteamPage> {
   final List<SeelsorgeMember> leitung = [
     SeelsorgeMember(
       name: "Karl-Hans Köhle",
@@ -204,86 +210,182 @@ class SeelsorgeteamPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Seelsorgeteam")),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildSection("Leitung", leitung),
-            _buildSection("In den Pfarreien", inDenPfarreien),
-            _buildSection("Krankenhausseelsorge", Krankenhausseelsorge),
-            _buildSection("Trauerpastoral", Trauerpastoral),
-            _buildSection("Seelsorge in Polnischer Sprache", SeelsorgeInPolnischerSprache),
-            _buildSection("Seelsorge in Kroatischer Sprache", SeelsorgeInKroatischerSprache),           
-            _buildSection("Katholische Hochschulgemeinde", KatholischeHochschulgemeinde),
-            _buildSection("Eremitage Franziskus / Wallfahrt / Hospiz Louise von Marillac / K3 Katholische Kirche in der Stadt", EremitageFranziskus),
-            _buildSection("In Weiteren Diensten", WeiterenDiensten),
-            
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.blue.shade50, Colors.white],
+          ),
+        ),
+        child: CustomScrollView(
+          slivers: [
+            ModernSliverAppBar(
+              title: 'Seelsorgeteam',
+              color: Colors.blue.shade700,
+              expandedHeight: 120,
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.all(16),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate([
+                  CircularIconHeader(
+                    icon: Icons.groups,
+                    color: Colors.blue.shade700,
+                  ),
+                  const SizedBox(height: 24),
+                  
+                  _buildSection("Leitung", leitung, Colors.purple),
+                  _buildSection("In den Pfarreien", inDenPfarreien, Colors.blue),
+                  _buildSection(
+                      "Krankenhausseelsorge", Krankenhausseelsorge, Colors.red),
+                  _buildSection("Trauerpastoral", Trauerpastoral, Colors.grey),
+                  _buildSection("Seelsorge in Polnischer Sprache",
+                      SeelsorgeInPolnischerSprache, Colors.deepOrange),
+                  _buildSection("Seelsorge in Kroatischer Sprache",
+                      SeelsorgeInKroatischerSprache, Colors.teal),
+                  _buildSection("Katholische Hochschulgemeinde",
+                      KatholischeHochschulgemeinde, Colors.green),
+                  _buildSection(
+                      "Eremitage Franziskus / Wallfahrt / Hospiz Louise von Marillac / K3 Katholische Kirche in der Stadt",
+                      EremitageFranziskus,
+                      Colors.brown),
+                  _buildSection(
+                      "In Weiteren Diensten", WeiterenDiensten, Colors.indigo),
+                  const SizedBox(height: 24),
+                ]),
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildSection(String title, List<SeelsorgeMember> members) {
+  Widget _buildSection(
+      String title, List<SeelsorgeMember> members, MaterialColor color) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(height: 10),
-        Text(
-          title,
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+        const SizedBox(height: 24),
+        SectionHeader(
+          title: title,
+          icon: Icons.person_outline,
+          color: color.shade600,
         ),
-        SizedBox(height: 10),
-        ...members.map((member) => _buildMemberCard(member)).toList(),
+        const SizedBox(height: 16),
+        ...members.map((member) => _buildMemberCard(context, member, color)).toList(),
       ],
     );
   }
 
-  Widget _buildMemberCard(SeelsorgeMember member) {
-    return Card(
-      margin: EdgeInsets.symmetric(vertical: 8),
-      elevation: 3,
-      child: Padding(
-        padding: EdgeInsets.all(10),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildMemberCard(
+      BuildContext context, SeelsorgeMember member, MaterialColor color) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: ModernCard(
+        elevation: 6,
+        gradientColors: [Colors.white, color.shade50],
+        child: Column(
           children: [
-            CircleAvatar(
-              radius: 40,
-              backgroundImage: AssetImage(member.imageUrl),
-              onBackgroundImageError: (_, __) => Icon(Icons.person, size: 40),
-            ),
-            SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    member.name,
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                  Text(member.role, style: TextStyle(fontSize: 14)),
-                  SizedBox(height: 5),
-                  InkWell(
-                    onTap: () => _launchPhone(member.phone),
-                    child: Text(
-                      "📞 ${member.phone}",
-                      style: TextStyle(color: Colors.blue),
+            // Image with zoom functionality
+            GestureDetector(
+              onTap: () => _showImageDialog(context, member.imageUrl),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.asset(
+                  member.imageUrl,
+                  width: double.infinity,
+                  height: 220,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    height: 220,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [color.shade300, color.shade100],
+                      ),
+                      borderRadius: BorderRadius.circular(12),
                     ),
+                    child: Icon(Icons.person, size: 80, color: Colors.white),
                   ),
-                  InkWell(
-                    onTap: () => _launchEmail(member.email),
-                    child: Text(
-                      "📧 ${member.email}",
-                      style: TextStyle(color: Colors.blue),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
+            const SizedBox(height: 16),
+
+            // Name
+            Text(
+              member.name,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: color.shade900,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 4),
+
+            // Role
+            Text(
+              member.role,
+              style: TextStyle(
+                fontSize: 15,
+                color: Colors.grey.shade700,
+              ),
+              textAlign: TextAlign.center,
+            ),
+
+            const SizedBox(height: 16),
+            const Divider(),
+            const SizedBox(height: 12),
+
+            // Contact Info
+            ContactRow(
+              icon: Icons.phone,
+              label: 'Telefon',
+              value: member.phone,
+              iconColor: Colors.green.shade600,
+              onTap: () => _launchPhone(member.phone),
+            ),
+            const SizedBox(height: 8),
+            ContactRow(
+              icon: Icons.email,
+              label: 'E-Mail',
+              value: member.email,
+              iconColor: Colors.blue.shade600,
+              onTap: () => _launchEmail(member.email),
+            ),
           ],
+        ),
+      ),
+    );
+  }
+
+  void _showImageDialog(BuildContext context, String imageUrl) {
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: Colors.transparent,
+        child: GestureDetector(
+          onTap: () => Navigator.of(context).pop(),
+          child: InteractiveViewer(
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                color: Colors.black,
+              ),
+              padding: const EdgeInsets.all(8),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset(
+                  imageUrl,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) =>
+                      const Icon(Icons.person, size: 100, color: Colors.white),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

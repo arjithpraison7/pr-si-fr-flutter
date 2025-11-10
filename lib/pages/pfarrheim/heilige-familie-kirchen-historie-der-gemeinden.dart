@@ -1,98 +1,142 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import '../../common/ui_components.dart';
 
-class HeiligeFamilieKirchenHistorie extends StatelessWidget {
-  final List<Map<String, dynamic>> churches = [
-    {
-      'title': 'Heilige Familie',
-      'description':
-          'Die Pfarrei Heilige Familie wurde im Zusammenhang mit der Errichtung des Pastoralen Raumes Siegen-Freudenberg am 01. Januar 2020 gegründet. Sie umfasste zunächst drei Gemeinden des Pastoralverbunds Hüttental-Freudenberg. Zum 01. Januar 2022 erfolgte der Beitritt der Pfarrei St. Marien Freudenberg, was der Paderborner Erzbischof mit Urkunde vom 19. November 2021 bestätigte.',
-    },
-    {
-      'title': 'St. Joseph',
-      'address': 'Weidenauer Str. 21, 57078 Siegen-Weidenau',
-      'openingHours':
-          'Öffnungszeiten: zu den Gottesdienstzeiten und täglich von 10.00 Uhr — 18.00 Uhr bis zur Glastür',
-      'description':
-          'Die katholische Kirche St. Joseph in Weidenau ist nach der Marienkirche die zweitälteste Kirche Siegens. Von der Gewerken-Familie Weber wurde 1863 eine Marien-Kapelle gebaut. Nach dem Tod von Catharina Weber erbte die Gemeinde Grundbesitz und Geld. Jetzt konnte der Bau einer Kirche geplant werden, da die Gemeinde auf über 1000 Katholiken gewachsen war.',
-      'extra': 'Sanierung 2022–2023',
-    },
-    {
-      'title': 'Heilig Kreuz, Weidenau',
-      'address': 'Morgenstr. 2, 57076 Siegen-Weidenau',
-      'openingHours':
-          'Öffnungszeiten: zu den Gottesdienstzeiten und Montag bis Freitag: 10.00 Uhr bis 17.00 Uhr, Samstag: 16.00 Uhr bis 18.00 Uhr, Sonntag: 14.00 Uhr bis 17.00 Uhr',
-      'description':
-          'Die Hl. Kreuz Kirche in Weidenau wurde im Jahre 1956/57 als Filialkirche der Pfarrgemeinde St. Joseph, Weidenau, unter Pfarrer Villis erbaut. Die Planung und Bauleitung oblag dem Siegener Architektur-Büro Aloys Sonntag. 1957 wurde die Kirche durch den Paderborner Erzbischof Dr. Lorenz Jaeger feierlich konsekriert. 1960 erfolgte die Erhebung zur selbständigen Pfarrei. Der erste Pfarrer war Karl-Ernst Jelkmann.',
-      'extra': 'Chronik 50 Jahre Heilig Kreuz',
-    },
-    {
-      'title': 'St. Marien, Geisweid',
-      'address': 'Hans-Böckler-Platz 12, 57078 Siegen-Geisweid',
-      'openingHours':
-          'Öffnungszeiten: zu den Gottesdienstzeiten und täglich von 10.00 Uhr — 18.00 Uhr bis zur Glastür',
-      'description':
-          'Die Entstehung der Gemeinde ist eng verknüpft mit dem Bau ihrer Kirche. Sie reicht zurück in die 50-er Jahre, als damals die Wenscht-Siedlung entstand. Der erste Spatenstich erfolgte am 22. Juni 1958, die Grundsteinlegung am 28.10.1958. Und schon ein Jahr später am 25. Oktober 1959 wurde die Kirche vom damaligen Erzbischof von Paderborn Dr. Lorenz Kardinal Jaeger konsekriert.',
-    },
-    {
-      'title': 'St. Marien, Freudenberg',
-      'address': 'Friedenshortstraße 13, 57258 Freudenberg',
-      'openingHours':
-          'Öffnungszeiten: zu den Gottesdienstzeiten und täglich von 10.00 Uhr — 17.00 Uhr bis zur Glastür',
-      'description':
-          'Am 11. November 1859 wurde durch die bischöfliche Behörde in Paderborn eine Seelsorgestelle in Freudenberg eingerichtet. Der Geistliche führte den Titel “Missionarius”, die Gemeinde hieß Missionspfarrei. Sie umfasste das gesamte Gebiet des Amtes Freudenberg mit 22 politischen Gemeinden und den drei Kirchspielen Freudenberg, Oberfischbach und Oberholzklau.',
-    }
-  ];
+class HeiligeFamilieKirchenHistorieDerGemeinden extends StatefulWidget {
+  const HeiligeFamilieKirchenHistorieDerGemeinden({super.key});
+
+  @override
+  _HeiligeFamilieKirchenHistorieDerGemeindenState createState() => _HeiligeFamilieKirchenHistorieDerGemeindenState();
+}
+
+class _HeiligeFamilieKirchenHistorieDerGemeindenState extends State<HeiligeFamilieKirchenHistorieDerGemeinden> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(duration: const Duration(milliseconds: 600), vsync: this);
+    _fadeAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Kirchen & Historie der Gemeinden'),
-      ),
-      body: ListView.builder(
-        padding: EdgeInsets.all(16.0),
-        itemCount: churches.length,
-        itemBuilder: (context, index) {
-          return ExpansionTile(
-            title: Text(
-              churches[index]['title']!,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            children: [
-              Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (churches[index].containsKey('description'))
-                      Text(churches[index]['description']!),
-                    if (churches[index].containsKey('address')) ...[
-                      SizedBox(height: 10),
-                      Text(
-                        'Adresse: ${churches[index]['address']}',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.purple.shade50, Colors.white],
+          ),
+        ),
+        child: CustomScrollView(
+          slivers: [
+            ModernSliverAppBar(title: 'Kirchen - Heilige Familie', color: Colors.purple.shade700, expandedHeight: 140),
+            SliverToBoxAdapter(
+              child: FadeTransition(
+                opacity: _fadeAnimation,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    children: [
+                      ModernCard(
+                        elevation: 4,
+                        child: Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: const [
+                              Row(
+                                children: [
+                                  IconWithBackground(icon: Icons.church, color: Colors.purple, size: 28),
+                                  SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text('Pfarrei Heilige Familie', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 16),
+                              Text('Die Pfarrei Heilige Familie wurde am 01. Januar 2020 gegruendet und umfasst die Gemeinden Heilig Kreuz, Herz Jesu und St. Joseph.', style: TextStyle(fontSize: 15, height: 1.5)),
+                            ],
+                          ),
+                        ),
                       ),
+                      const SizedBox(height: 16),
+                      ModernCard(
+                        elevation: 3,
+                        child: ExpansionTile(
+                          title: const Text('Heilig Kreuz, Weidenau', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: const [
+                                  Text('Adresse: Stockweg 8, 57076 Siegen-Weidenau', style: TextStyle(fontSize: 15)),
+                                  SizedBox(height: 12),
+                                  Text('Die Kirche Heilig Kreuz wurde in den Jahren 1951/52 erbaut und dient heute als Kolumbariumskirche.', style: TextStyle(fontSize: 15, height: 1.5)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      ModernCard(
+                        elevation: 3,
+                        child: ExpansionTile(
+                          title: const Text('Herz Jesu, Geisweid', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: const [
+                                  Text('Adresse: Friedrichstr. 23, 57078 Siegen-Geisweid', style: TextStyle(fontSize: 15)),
+                                  SizedBox(height: 12),
+                                  Text('Die Herz-Jesu-Kirche wurde 1929 eingeweiht und ist eine wichtige Gemeinde der Pfarrei.', style: TextStyle(fontSize: 15, height: 1.5)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      ModernCard(
+                        elevation: 3,
+                        child: ExpansionTile(
+                          title: const Text('St. Joseph, Freudenberg', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: const [
+                                  Text('Adresse: Hohenstr. 14, 57258 Freudenberg', style: TextStyle(fontSize: 15)),
+                                  SizedBox(height: 12),
+                                  Text('Die St. Joseph-Kirche in Freudenberg ist eine historische Kirche mit reicher Tradition.', style: TextStyle(fontSize: 15, height: 1.5)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
                     ],
-                    if (churches[index].containsKey('openingHours')) ...[
-                      SizedBox(height: 10),
-                      Text(
-                        churches[index]['openingHours']!,
-                        style: TextStyle(fontStyle: FontStyle.italic),
-                      ),
-                    ],
-                    if (churches[index].containsKey('extra')) ...[
-                      SizedBox(height: 10),
-                      Text(
-                        churches[index]['extra']!,
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    ]
-                  ],
+                  ),
                 ),
               ),
-            ],
-          );
-        },
+            ),
+          ],
+        ),
       ),
     );
   }

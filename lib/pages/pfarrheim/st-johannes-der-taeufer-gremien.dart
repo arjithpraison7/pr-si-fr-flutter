@@ -1,79 +1,108 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import '../../common/ui_components.dart';
 
-class StJohannesDerTaeuferGremien extends StatelessWidget {
+class StJohannesDerTaeuferGremien extends StatefulWidget {
+  const StJohannesDerTaeuferGremien({super.key});
+
+  @override
+  _StJohannesDerTaeuferGremienState createState() => _StJohannesDerTaeuferGremienState();
+}
+
+class _StJohannesDerTaeuferGremienState extends State<StJohannesDerTaeuferGremien> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(duration: const Duration(milliseconds: 600), vsync: this);
+    _fadeAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Gremien - St. Johannes der Täufer')),
-      body: ListView(
-        children: [
-          ExpansionTile(
-            title: Text('Kirchenvorstand', style: TextStyle(fontWeight: FontWeight.bold)),
-            children: [
-              ListTile(
-                title: Text(
-                  'Der Kirchenvorstand ist ein Instrument der Mitbestimmung und Selbstverwaltung durch die Gemeindemitglieder. '
-                  'Er wird für sechs Jahre gewählt, wobei alle drei Jahre die Hälfte der gewählten Mitglieder ausscheidet. '
-                  'Er verwaltet und vertritt die Kirchengemeinde und das Vermögen und dient der Erfüllung seelsorglicher und caritativer Aufgaben.',
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.orange.shade50, Colors.white],
+          ),
+        ),
+        child: CustomScrollView(
+          slivers: [
+            ModernSliverAppBar(title: 'Gremien - St. Johannes', color: Colors.orange.shade700, expandedHeight: 140),
+            SliverToBoxAdapter(
+              child: FadeTransition(
+                opacity: _fadeAnimation,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    children: [
+                      ModernCard(
+                        elevation: 4,
+                        child: Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: const [
+                              Row(
+                                children: [
+                                  IconWithBackground(icon: Icons.account_balance, color: Colors.orange, size: 28),
+                                  SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text('Kirchenvorstand', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 16),
+                              Text('Der Kirchenvorstand verwaltet und vertritt die Kirchengemeinde und das Vermoegen.', style: TextStyle(fontSize: 15, height: 1.5)),
+                              SizedBox(height: 12),
+                              Text('Vorsitzender: Pfarrer Karl-Hans Koehle', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                              Text('Stellvertretender Vorsitzender: Herr Josef Menn', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      ModernCard(
+                        elevation: 3,
+                        child: Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: const [
+                              Row(
+                                children: [
+                                  IconWithBackground(icon: Icons.people, color: Colors.orange, size: 28),
+                                  SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text('Pfarrgemeinderat', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 16),
+                              Text('Der Pfarrgemeinderat traegt und gestaltet das Leben der Pfarrgemeinde in pastoraler Mitverantwortung.', style: TextStyle(fontSize: 15, height: 1.5)),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                    ],
+                  ),
                 ),
               ),
-              ListTile(
-                title: Text('Vorsitzender: Pfarrer Karl-Hans Köhle'),
-                subtitle: Text('Tel.: 0271 880630'),
-              ),
-              ListTile(
-                title: Text('1. Stellvertreter: Herr Andreas Wagener'),
-                subtitle: Text('Tel.: 0271 3177581'),
-              ),
-              ListTile(
-                title: Text('2. Stellvertreter: Herr Jürgen Stettner'),
-                subtitle: Text('Tel.: 0271 63774'),
-              ),
-            ],
-          ),
-          ExpansionTile(
-            title: Text('Pfarrgemeinderat', style: TextStyle(fontWeight: FontWeight.bold)),
-            children: [
-              ListTile(
-                title: Text(
-                  'Der Pfarrgemeinderat trägt und gestaltet als Gremium der pastoralen Mitverantwortung das Leben der Pfarrgemeinde im Pastoralen Raum. '
-                  'Zusammen mit dem Pfarrer und dem Kirchenvorstand nimmt er die Herausforderungen der Gemeinde wahr.',
-                ),
-              ),
-              ListTile(
-                title: Text('Vorsitzender: N.N.'),
-                subtitle: Text('Tel.: -'),
-              ),
-            ],
-          ),
-          ExpansionTile(
-            title: Text('Gemeindeteams', style: TextStyle(fontWeight: FontWeight.bold)),
-            children: [
-              ListTile(
-                title: Text(
-                  'Die Gemeindeteams tragen in gegenseitigem Vertrauen die Verantwortung für das Leben aus dem Wort Gottes und dem Geist Jesu vor Ort. '
-                  'Sie reflektieren regelmäßig die Bedarfe der Menschen und koordinieren Angebote.',
-                ),
-              ),
-              ListTile(
-                title: Text('Sprecher für St. Marien: Herr Peter Kolbe'),
-                subtitle: Text('Tel.: 0271 21717'),
-              ),
-              ListTile(
-                title: Text('Sprecher für St. Michael: Frau Heike Faulhaber'),
-                subtitle: Text('Tel.: 0271 65613'),
-              ),
-              ListTile(
-                title: Text('Herr Wolfgang Burk'),
-                subtitle: Text('Tel.: 0271 72101'),
-              ),
-              ListTile(
-                title: Text('Sprecher für St. Bonifatius: Frau Ilse Zalewski'),
-                subtitle: Text('Tel.: -'),
-              ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

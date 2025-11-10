@@ -40,7 +40,7 @@ class _MenschenPagePageState extends State<MenschenPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Menschen"),
+        title: Text(_selectedOption), // Dynamic title
       ),
       drawer: Drawer(
         child: ListView(
@@ -48,9 +48,11 @@ class _MenschenPagePageState extends State<MenschenPage> {
           children: [
             DrawerHeader(
               decoration: BoxDecoration(color: Colors.blue),
-              child: Text(
-                "Menschen",
-                style: TextStyle(color: Colors.white, fontSize: 24),
+              child: Center(
+                child: Text(
+                  "Menschen",
+                  style: TextStyle(color: Colors.white, fontSize: 24),
+                ),
               ),
             ),
             _buildDrawerItem("Seelsorgeteam"),
@@ -70,7 +72,7 @@ class _MenschenPagePageState extends State<MenschenPage> {
       title: Text(title),
       onTap: () {
         setState(() {
-          _selectedOption = title;
+          _selectedOption = title; // Update AppBar title dynamically
         });
         Navigator.pop(context); // Close drawer after selecting
       },

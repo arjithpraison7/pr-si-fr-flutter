@@ -4,6 +4,7 @@ import 'package:pr_si_fr_app/pages/menschen/menschen.dart';
 import 'package:pr_si_fr_app/pages/aktuelles/aktuelles.dart';
 import 'package:pr_si_fr_app/pages/pfarrheim/pfarrheim.dart';
 import 'package:pr_si_fr_app/pages/begegnung/begegnung.dart';
+import 'main.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -28,9 +29,57 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  void _showThemeDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Theme Auswählen'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.brightness_auto),
+              title: const Text('System'),
+              onTap: () {
+                MyApp.of(context)?.toggleTheme(ThemeMode.system);
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.light_mode),
+              title: const Text('Hell'),
+              onTap: () {
+                MyApp.of(context)?.toggleTheme(ThemeMode.light);
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.dark_mode),
+              title: const Text('Dunkel'),
+              onTap: () {
+                MyApp.of(context)?.toggleTheme(ThemeMode.dark);
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('PR Siegen-Freudenberg'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.brightness_6),
+            onPressed: _showThemeDialog,
+            tooltip: 'Theme wechseln',
+          ),
+        ],
+      ),
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,
@@ -39,7 +88,7 @@ class _HomePageState extends State<HomePage> {
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
-        items: [
+        items: const [
           BottomNavigationBarItem(icon: Icon(Icons.newspaper), label: 'Aktuelles'),
           BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'Glaube'),
           BottomNavigationBarItem(icon: Icon(Icons.location_city), label: 'Pfarreien'),

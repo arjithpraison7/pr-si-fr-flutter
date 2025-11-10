@@ -1,100 +1,109 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import '../../common/ui_components.dart';
 
-class HeiligeFamilieGremien extends StatelessWidget {
-  final List<Map<String, dynamic>> gremien = [
-    {
-      'title': 'Kirchenvorstand',
-      'description':
-          'Der Kirchenvorstand ist ein Instrument der Mitbestimmung und Selbstverwaltung durch die Gemeindemitglieder. Er wird für sechs Jahre gewählt; von drei zu drei Jahren scheidet die Hälfte der gewählten Mitglieder aus. Er verwaltet und vertritt die Kirchengemeinde und das Vermögen.',
-      'responsibilities': [
-        'Haushalte der Gemeinde und ihrer Einrichtungen',
-        'Personalangelegenheiten',
-        'Finanzierung und Durchführung von Bau und Investitionsmaßnahmen'
-      ],
-      'legal':
-          'Rechtsgrundlage: Gesetz über die Verwaltung des katholischen Kirchenvermögens vom 24. Juli 1924.',
-      'contacts': [
-        {'role': 'Vorsitzender', 'name': 'Pfarrer Karl-Hans Köhle', 'phone': '0271 880630'},
-        {'role': 'Geschäftsführender Vorsitzender', 'name': 'Herr Peter Ditsche', 'phone': ''}
-      ]
-    },
-    {
-      'title': 'Pfarrgemeinderat',
-      'description':
-          'Der Pfarrgemeinderat trägt und gestaltet als Gremium der pastoralen Mitverantwortung das Leben der Pfarrgemeinde im Rahmen des Pastoralen Raumes mit.',
-      'legal':
-          'Statut der Pfarrgemeinderäte im Erzbistum Paderborn, § 2,2 Auftrag des Pfarrgemeinderates.',
-      'contacts': [
-        {'role': '1. Vorsitzende', 'name': 'Frau Annette Schöttler', 'email': 'a.schoettler@pr-si-fr.de'},
-        {'role': '2. Vorsitzende', 'name': 'Frau Marie Ungruh', 'email': ''}
-      ]
-    },
-    {
-      'title': 'Gemeindeteams',
-      'description':
-          'Die Gemeindeteams tragen in gegenseitigem Vertrauen die Verantwortung für das Leben aus dem Wort Gottes und dem Geist Jesu vor Ort.',
-      'responsibilities': [
-        'Erkennen der Bedarfe der Menschen vor Ort',
-        'Ermutigung zur Nutzung von Fähigkeiten',
-        'Koordination von Angeboten und Aktivitäten',
-        'Regelmäßige Reflexion der Bedarfe und Angebote',
-        'Vernetzung mit anderen Teams der Pfarrei'
-      ],
-      'contacts': [
-        {'role': 'St. Marien, Geisweid', 'name': 'Herr Ulrich Gödde', 'phone': '0271 43603'},
-        {'role': 'St. Joseph', 'name': 'Sprecher nicht angegeben', 'phone': ''},
-        {'role': 'Heilig Kreuz', 'name': 'Sprecherin nicht angegeben', 'phone': ''},
-        {'role': 'St. Marien, Freudenberg', 'name': 'Frau Lükewille', 'phone': ''}
-      ]
-    }
-  ];
+class HeiligeFamilieGremien extends StatefulWidget {
+  const HeiligeFamilieGremien({super.key});
+
+  @override
+  _HeiligeFamilieGremienState createState() => _HeiligeFamilieGremienState();
+}
+
+class _HeiligeFamilieGremienState extends State<HeiligeFamilieGremien> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(duration: const Duration(milliseconds: 600), vsync: this);
+    _fadeAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Gremien der Heiligen Familie'),
-      ),
-      body: ListView.builder(
-        padding: EdgeInsets.all(16.0),
-        itemCount: gremien.length,
-        itemBuilder: (context, index) {
-          return ExpansionTile(
-            title: Text(
-              gremien[index]['title'],
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            children: [
-              Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(gremien[index]['description']),
-                    if (gremien[index].containsKey('responsibilities')) ...[
-                      SizedBox(height: 10),
-                      Text('Verantwortlichkeiten:',
-                          style: TextStyle(fontWeight: FontWeight.bold)),
-                      ...gremien[index]['responsibilities'].map((resp) => Text('- $resp')).toList(),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.purple.shade50, Colors.white],
+          ),
+        ),
+        child: CustomScrollView(
+          slivers: [
+            ModernSliverAppBar(title: 'Gremien - Heilige Familie', color: Colors.purple.shade700, expandedHeight: 140),
+            SliverToBoxAdapter(
+              child: FadeTransition(
+                opacity: _fadeAnimation,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    children: [
+                      ModernCard(
+                        elevation: 4,
+                        child: Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: const [
+                              Row(
+                                children: [
+                                  IconWithBackground(icon: Icons.account_balance, color: Colors.purple, size: 28),
+                                  SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text('Kirchenvorstand', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 16),
+                              Text('Der Kirchenvorstand verwaltet und vertritt die Kirchengemeinde Heilige Familie.', style: TextStyle(fontSize: 15, height: 1.5)),
+                              SizedBox(height: 12),
+                              Text('Vorsitzender: Pfarrer Karl-Hans Koehle', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      ModernCard(
+                        elevation: 3,
+                        child: Padding(
+                          padding: const EdgeInsets.all(20.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: const [
+                              Row(
+                                children: [
+                                  IconWithBackground(icon: Icons.people, color: Colors.purple, size: 28),
+                                  SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text('Pfarrgemeinderat', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 16),
+                              Text('Der Pfarrgemeinderat traegt und gestaltet das Leben der Pfarrgemeinde Heilige Familie in pastoraler Mitverantwortung.', style: TextStyle(fontSize: 15, height: 1.5)),
+                              SizedBox(height: 12),
+                              Text('Vorsitzende: Frau Francesca Rittinghaus', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
                     ],
-                    if (gremien[index].containsKey('legal')) ...[
-                      SizedBox(height: 10),
-                      Text('Rechtsgrundlage:',
-                          style: TextStyle(fontWeight: FontWeight.bold)),
-                      Text(gremien[index]['legal']),
-                    ],
-                    if (gremien[index].containsKey('contacts')) ...[
-                      SizedBox(height: 10),
-                      Text('Kontakte:',
-                          style: TextStyle(fontWeight: FontWeight.bold)),
-                      ...gremien[index]['contacts'].map((contact) => Text('${contact['role']}: ${contact['name']} ${contact['phone'] ?? contact['email'] ?? ''}')).toList(),
-                    ],
-                  ],
+                  ),
                 ),
               ),
-            ],
-          );
-        },
+            ),
+          ],
+        ),
       ),
     );
   }

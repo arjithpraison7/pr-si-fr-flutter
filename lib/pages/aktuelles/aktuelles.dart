@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'krankennotdienst.dart';
 import 'pfarrnachrichten.dart';
 import 'gottesdienst.dart';
+import 'veranstaltungen.dart';
+import 'neues.dart';
 
 class AktuellesPage extends StatefulWidget {
   @override
@@ -9,11 +11,15 @@ class AktuellesPage extends StatefulWidget {
 }
 
 class _AktuellesPagePageState extends State<AktuellesPage> {
-  String _selectedOption = "Seelsorgeteam"; // Default section
+  String _selectedOption = "Veranstaltungen"; // Default section
 
   // Mapping options to pages
   Widget _getSelectedPage(String option) {
     switch (option) {
+      case "Neues":
+        return NeuesPage();
+      case "Veranstaltungen":
+        return VeranstaltungenPage();
       case "Krankennotdienst":
         return KrankennotdienstPage();
       case "Pfarrnachrichten":
@@ -47,6 +53,8 @@ class _AktuellesPagePageState extends State<AktuellesPage> {
                 style: TextStyle(color: Colors.white, fontSize: 24),
               ),
             ),
+            _buildDrawerItem("Neues"),
+            _buildDrawerItem("Veranstaltungen"),
             _buildDrawerItem("Krankennotdienst"),
             _buildDrawerItem("Pfarrnachrichten"),
             _buildDrawerItem("Gottesdienst"),
